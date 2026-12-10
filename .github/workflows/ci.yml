@@ -1,0 +1,29 @@
+# DESIGN DECISION: CI runs lint + the full pytest suite on every push, no
+# services and no secrets — which is only possible because the suite fakes
+# its two external boundaries (LLM, SMS) and uses in-memory SQLite. The
+# model-quality eval (scripts/run_eval.py) is deliberately NOT here: it needs
+# an API key, costs money per run, and measures the model rather than the
+# code. It's a tuning tool run on demand; wiring it into CI (gated on a
+# repo secret) is the right move once prompt changes become routine.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install .
+          pip install ".[dev]"
+      - name: Lint
+        run: ruff check app tests scripts
+      - name: Test
+        run: pytest -q

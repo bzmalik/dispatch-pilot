@@ -1,0 +1,97 @@
+# DispatchPilot
+
+AI dispatch and job scheduling for small trades businesses (HVAC, plumbing, electrical). Turns inbound service requests into triaged, scheduled, confirmed jobs — with humans approving anything the system isn't confident about.
+
+**Design principle: LLM for language, deterministic code for logic.** Agents only interpret messy human input (triage classification, SMS reply parsing) via schema-validated structured outputs with confidence gating. Scheduling is a testable, deterministic scoring function. Every state transition is validated by an explicit state machine and written to an audit log — no black boxes.
+
+## Status
+
+- [x] **M0 — Foundations**: data model, state machine, web intake, seed data, tests, Docker
+- [x] **M1 — Triage agent + eval harness** (72 labeled cases; emergency-recall gate ≥95%)
+- [x] **M2 — Scheduling engine** (deterministic skill/availability/proximity scoring; invariants property-tested)
+- [x] **M3 — SMS confirmation loop** (offer → messy-reply parsing → race-guarded booking)
+- [ ] **M4 — Manager dashboard + emergency alerting**
+- [x] **M5 (partial) — SMS opt-out compliance** (deterministic STOP/START gate ahead of the LLM, send suppression on every customer path)
+- [ ] **M5 — Deploy + pilot**
+
+## Quickstart
+
+```bash
+# Full stack (Postgres + Redis + API)
+cp .env.example .env
+docker compose up --build
+
+# Or zero-setup local dev (SQLite)
+pip install . ".[dev]"
+python -m scripts.seed          # creates the demo shop: Windy City Mechanical
+uvicorn app.main:app --reload
+```
+
+Then:
+
+```bash
+curl -s localhost:8000/businesses          # grab the seeded business_id
+curl -s -X POST localhost:8000/intake/web \
+  -H 'Content-Type: application/json' \
+  -d '{"business_id":"<ID>","name":"Pat Doyle","phone":"+13125559999",
+       "description":"Furnace blowing cold air, 15 degrees outside"}'
+```
+
+## The full loop
+
+```bash
+curl -s localhost:8000/businesses                       # grab business_id
+curl -s -X POST localhost:8000/intake/web -H 'Content-Type: application/json' \
+  -d '{"business_id":"<ID>","name":"Pat","phone":"+13125559999",
+       "description":"AC stopped cooling, about 85 out"}'
+curl -s -X POST localhost:8000/requests/<REQ>/triage    # -> triaged (urgent, hvac)
+curl -s -X POST localhost:8000/requests/<REQ>/propose   # -> proposed (3 ranked slots)
+curl -s -X POST localhost:8000/requests/<REQ>/offer     # -> offered (SMS sent; console if no Twilio creds)
+# customer texts back "the first one" -> Twilio hits /webhooks/twilio/sms -> confirmed + Job booked
+```
+
+Texts from numbers with no outstanding offer become fresh SMS intakes automatically.
+
+## Tests
+
+```bash
+pytest -q
+```
+
+M0 tests cover the request-lifecycle state machine (valid/invalid transitions) and the intake path end-to-end. M1 tests exercise every triage routing branch (emergency, low-confidence, spam, malformed model output) against a fake LLM client, plus the eval scorer itself.
+
+## Triage eval
+
+`data/eval/triage_cases.jsonl` holds 72 labeled requests: 21 emergencies, 17 urgent, 26 routine, 8 spam/non-service — including ambiguous, garbled, and non-English cases where escalating to a human is the correct answer.
+
+```bash
+ANTHROPIC_API_KEY=... python -m scripts.run_eval
+```
+
+Gates (process exits nonzero on failure, so this runs in CI):
+- **Emergency recall ≥ 0.95** — the metric that matters most; the prompt deliberately biases toward over-triage
+- Urgency accuracy ≥ 0.80, spam detection ≥ 0.85
+- `emergency_recall_incl_gate` reported separately: emergencies the classifier mislabeled but the confidence gate still caught (customer safe, classifier needs work)
+
+## Architecture
+
+```
+intake (web/SMS/email) → triage agent → ┬→ emergency → escalation alerts
+                                        └→ routine   → scheduler → SMS offer → booking
+                              (low confidence at any step → human queue)
+```
+
+Request lifecycle: `received → triaged → proposed → offered → confirmed → completed`, with `escalated` as the human-in-the-loop branch at every stage. See `app/core/lifecycle.py`.
+
+## Layout
+
+```
+app/
+  core/        config, db, state machine, transition helper
+  agents/      (M1+) triage, reply parsing
+  api/         (M3+) Twilio webhooks
+  models.py    ORM — all tables carry business_id (multi-tenant shaped)
+  main.py      FastAPI app
+scripts/seed.py   demo shop with 4 techs
+tests/            pytest suite (runs in CI)
+```

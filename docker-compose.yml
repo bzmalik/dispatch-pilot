@@ -1,0 +1,49 @@
+# DESIGN DECISION: compose runs the production-shaped stack (Postgres + Redis
+# + API) while bare `pip install && pytest` needs nothing — two tiers of
+# fidelity, chosen per task. Postgres gets a healthcheck and the API waits on
+# service_healthy because "app boots before DB accepts connections" is the
+# classic compose flake; Redis doesn't need one (it's ready in ms and unused
+# until M3+ reminders). The source volume mount + --reload gives live-edit
+# dev inside the container; a production deploy would drop both.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: dispatch
+      POSTGRES_PASSWORD: dispatch
+      POSTGRES_DB: dispatchpilot
+    ports:
+      - "5432:5432"
+    volumes:
+      # Named volume so seeded demo data survives `docker compose down` (but
+      # not `down -v` — the intentional reset switch).
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dispatch"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      DATABASE_URL: postgresql+asyncpg://dispatch:dispatch@db:5432/dispatchpilot
+      REDIS_URL: redis://redis:6379/0
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/code
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

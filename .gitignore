@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.env
+*.db
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+.venv/
+venv/
+eval_results.json
+bias-results-*.json
+.DS_Store
