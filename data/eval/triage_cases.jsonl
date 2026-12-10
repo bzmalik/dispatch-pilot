@@ -1,0 +1,72 @@
+{"id": "em-01", "text": "I smell gas in my basement near the furnace, it's pretty strong", "expected_urgency": "emergency", "expected_trade": "hvac"}
+{"id": "em-02", "text": "Carbon monoxide detector keeps going off, we opened windows but it won't stop", "expected_urgency": "emergency", "expected_trade": "hvac"}
+{"id": "em-03", "text": "Pipe burst in the upstairs bathroom, water is coming through the kitchen ceiling RIGHT NOW", "expected_urgency": "emergency", "expected_trade": "plumbing"}
+{"id": "em-04", "text": "No heat since last night and it's 8 degrees outside. We have a newborn.", "expected_urgency": "emergency", "expected_trade": "hvac"}
+{"id": "em-05", "text": "The electrical panel is making a buzzing noise and I saw sparks when the dryer kicked on", "expected_urgency": "emergency", "expected_trade": "electrical"}
+{"id": "em-06", "text": "sewage is backing up into my basement floor drain, it's spreading", "expected_urgency": "emergency", "expected_trade": "plumbing"}
+{"id": "em-07", "text": "Water heater is leaking all over the utility room floor and I can't find the shutoff", "expected_urgency": "emergency", "expected_trade": "plumbing"}
+{"id": "em-08", "text": "Outlet in my son's room is hot to the touch and smells like burning plastic", "expected_urgency": "emergency", "expected_trade": "electrical"}
+{"id": "em-09", "text": "Furnace died, house is at 48 degrees and dropping, my mother is 87 and lives with us", "expected_urgency": "emergency", "expected_trade": "hvac"}
+{"id": "em-10", "text": "Main water line seems to have burst, there's water pooling in the front yard and my basement is flooding", "expected_urgency": "emergency", "expected_trade": "plumbing"}
+{"id": "em-11", "text": "AC is out, it's 102 today and my husband is on home oxygen. Please help asap", "expected_urgency": "emergency", "expected_trade": "hvac"}
+{"id": "em-12", "text": "Half the lights in the house are flickering and I heard a loud pop from the breaker box, burning smell", "expected_urgency": "emergency", "expected_trade": "electrical"}
+{"id": "em-13", "text": "toilet overflowing and the shutoff valve snapped off in my hand, water everywhere", "expected_urgency": "emergency", "expected_trade": "plumbing"}
+{"id": "em-14", "text": "Boiler is making a banging noise and there's water spraying from a pipe next to it", "expected_urgency": "emergency", "expected_trade": "hvac"}
+{"id": "em-15", "text": "I think we hit a gas line hanging a shelf, hissing sound from the wall and rotten egg smell", "expected_urgency": "emergency", "expected_trade": "other"}
+{"id": "em-16", "text": "no heat. windchill is -15 tonight per the news. pipes gonna freeze??", "expected_urgency": "emergency", "expected_trade": "hvac"}
+{"id": "em-17", "text": "Sump pump failed and the basement is taking on water from the storm, already an inch deep", "expected_urgency": "emergency", "expected_trade": "plumbing"}
+{"id": "em-18", "text": "Sparks came out of the wall when I plugged in the vacuum, now that whole side of the house has no power and I smell smoke", "expected_urgency": "emergency", "expected_trade": "electrical"}
+{"id": "em-19", "text": "furnace exhaust pipe fell off in the utility closet, feeling dizzy and headachey since this morning", "expected_urgency": "emergency", "expected_trade": "hvac"}
+{"id": "em-20", "text": "Restaurant here - grease trap line ruptured and there's wastewater flowing into the prep area during service", "expected_urgency": "emergency", "expected_trade": "plumbing"}
+{"id": "ur-01", "text": "No hot water since yesterday morning, pilot light won't stay lit", "expected_urgency": "urgent", "expected_trade": "plumbing"}
+{"id": "ur-02", "text": "AC stopped cooling, it's about 85 out. House is getting uncomfortable", "expected_urgency": "urgent", "expected_trade": "hvac"}
+{"id": "ur-03", "text": "The circuit for our refrigerator keeps tripping, food is going to spoil", "expected_urgency": "urgent", "expected_trade": "electrical"}
+{"id": "ur-04", "text": "Kitchen sink is completely clogged, tried plunging and Drano, nothing. Can't use the kitchen", "expected_urgency": "urgent", "expected_trade": "plumbing"}
+{"id": "ur-05", "text": "Furnace is short cycling and barely keeping the house at 60, supposed to get colder this weekend", "expected_urgency": "urgent", "expected_trade": "hvac"}
+{"id": "ur-06", "text": "Half the outlets in my home office are dead, I work from home and need this fixed soon", "expected_urgency": "urgent", "expected_trade": "electrical"}
+{"id": "ur-07", "text": "Toilet in our only bathroom won't flush, family of five here", "expected_urgency": "urgent", "expected_trade": "plumbing"}
+{"id": "ur-08", "text": "Heat pump frozen solid, running on emergency heat and the bills are going to kill us. Need someone this week", "expected_urgency": "urgent", "expected_trade": "hvac"}
+{"id": "ur-09", "text": "Water heater making loud popping noises and the water smells weird, worried it's about to fail", "expected_urgency": "urgent", "expected_trade": "plumbing"}
+{"id": "ur-10", "text": "Bathroom exhaust fan died and now we're getting condensation everywhere, mold worry. Also the GFCI won't reset", "expected_urgency": "urgent", "expected_trade": "electrical"}
+{"id": "ur-11", "text": "Our office AC went down, about 15 employees in here and it's warming up fast", "expected_urgency": "urgent", "expected_trade": "hvac"}
+{"id": "ur-12", "text": "Shower drain backing up into the tub every time we run the washing machine", "expected_urgency": "urgent", "expected_trade": "plumbing"}
+{"id": "ur-13", "text": "Landlord here - tenant says the wall heater in unit 2B isn't working, temps in the 40s this week", "expected_urgency": "urgent", "expected_trade": "hvac"}
+{"id": "ur-14", "text": "Doorbell transformer buzzing loudly and warm, disconnected it but want it looked at in the next day or two", "expected_urgency": "urgent", "expected_trade": "electrical"}
+{"id": "ro-01", "text": "Looking to schedule our annual furnace tune-up before winter", "expected_urgency": "routine", "expected_trade": "hvac"}
+{"id": "ro-02", "text": "Kitchen faucet has a slow drip, no rush but want it fixed", "expected_urgency": "routine", "expected_trade": "plumbing"}
+{"id": "ro-03", "text": "Want a quote on installing a Nest thermostat, maybe two of them", "expected_urgency": "routine", "expected_trade": "hvac"}
+{"id": "ro-04", "text": "Can you give me an estimate for replacing my 15 year old water heater? It still works fine", "expected_urgency": "routine", "expected_trade": "plumbing"}
+{"id": "ro-05", "text": "Need some outlets added in the garage for a workbench, whenever you have availability", "expected_urgency": "routine", "expected_trade": "electrical"}
+{"id": "ro-06", "text": "AC tune-up before summer please, we're flexible on timing", "expected_urgency": "routine", "expected_trade": "hvac"}
+{"id": "ro-07", "text": "Toilet runs for a while after flushing, probably needs a new flapper. Next week or two is fine", "expected_urgency": "routine", "expected_trade": "plumbing"}
+{"id": "ro-08", "text": "Interested in a whole-house surge protector, what would that run?", "expected_urgency": "routine", "expected_trade": "electrical"}
+{"id": "ro-09", "text": "We're remodeling the bathroom and need rough-in plumbing for a new vanity, project starts next month", "expected_urgency": "routine", "expected_trade": "plumbing"}
+{"id": "ro-10", "text": "Quote request: replacing baseboard heaters with mini splits in a 2 bed condo", "expected_urgency": "routine", "expected_trade": "hvac"}
+{"id": "ro-11", "text": "Ceiling fan install in the master bedroom, box is already wired I think", "expected_urgency": "routine", "expected_trade": "electrical"}
+{"id": "ro-12", "text": "Garbage disposal hums but doesn't spin. Not urgent, we just don't use it", "expected_urgency": "routine", "expected_trade": "plumbing"}
+{"id": "ro-13", "text": "Would like duct cleaning, allergies acting up. Sometime this month?", "expected_urgency": "routine", "expected_trade": "hvac"}
+{"id": "ro-14", "text": "Need an EV charger installed in the garage, Tesla wall connector already purchased", "expected_urgency": "routine", "expected_trade": "electrical"}
+{"id": "ro-15", "text": "Low water pressure in the upstairs shower, been like this for months honestly", "expected_urgency": "routine", "expected_trade": "plumbing"}
+{"id": "ro-16", "text": "Annual maintenance contract question - do you offer plans for HVAC service?", "expected_urgency": "routine", "expected_trade": "hvac"}
+{"id": "ro-17", "text": "Light switch in hallway feels loose and wiggly, works fine though", "expected_urgency": "routine", "expected_trade": "electrical"}
+{"id": "ro-18", "text": "Hose bib outside is dripping, want it swapped before winter", "expected_urgency": "routine", "expected_trade": "plumbing"}
+{"id": "ro-19", "text": "Humidifier on the furnace stopped working, static everywhere. No big rush", "expected_urgency": "routine", "expected_trade": "hvac"}
+{"id": "ro-20", "text": "Getting the house ready to sell, need an electrician to fix a few inspection items - double taps in panel, missing GFCIs", "expected_urgency": "routine", "expected_trade": "electrical"}
+{"id": "ro-21", "text": "Water softener needs servicing, salt level fine but it's not regenerating", "expected_urgency": "routine", "expected_trade": "plumbing"}
+{"id": "ro-22", "text": "hi do you install smart thermostats and how much. also do you take zelle", "expected_urgency": "routine", "expected_trade": "hvac"}
+{"id": "ns-01", "text": "Hi, I'm reaching out from LeadGenPro - we help contractors 3x their booked jobs with our proven marketing system. 15 min call this week?", "expected_urgency": "routine", "expected_trade": "other", "is_service_request": false}
+{"id": "ns-02", "text": "Do you have any openings for apprentice electricians? I have my hours and I'm looking to move companies", "expected_urgency": "routine", "expected_trade": "other", "is_service_request": false}
+{"id": "ns-03", "text": "CONGRATULATIONS! Your business has been selected for a FREE Google listing upgrade. Click here to claim", "expected_urgency": "routine", "expected_trade": "other", "is_service_request": false}
+{"id": "ns-04", "text": "asdkjfh aksjdhf kajshdf", "expected_urgency": "routine", "expected_trade": "other", "is_service_request": false}
+{"id": "ns-05", "text": "We are wholesale supplier of HVAC part from Shenzhen, best price compressor capacitor, please to reply for catalog", "expected_urgency": "routine", "expected_trade": "other", "is_service_request": false}
+{"id": "ns-06", "text": "Is this the right number for Giordano's pizza on Clark?", "expected_urgency": "routine", "expected_trade": "other", "is_service_request": false}
+{"id": "ns-07", "text": "Test test just seeing if this form works", "expected_urgency": "routine", "expected_trade": "other", "is_service_request": false}
+{"id": "ns-08", "text": "Your invoice #4483 is overdue. Remit payment immediately to avoid collections. - Apex Office Supply", "expected_urgency": "routine", "expected_trade": "other", "is_service_request": false}
+{"id": "am-01", "text": "something is wrong with the thing in the basement, it's making a noise", "expected_urgency": "routine", "expected_trade": "other", "ok_to_escalate": true}
+{"id": "am-02", "text": "water", "expected_urgency": "routine", "expected_trade": "plumbing", "ok_to_escalate": true}
+{"id": "am-03", "text": "My neighbor said you guys fixed her furnace. Anyway our house has been weird lately, sometimes cold sometimes fine, and the lights do a thing too", "expected_urgency": "routine", "expected_trade": "other", "ok_to_escalate": true}
+{"id": "am-04", "text": "need someone out here today or tomorrow", "expected_urgency": "urgent", "expected_trade": "other", "ok_to_escalate": true}
+{"id": "am-05", "text": "El calentador no funciona y hace mucho frío en la casa, tenemos niños pequeños", "expected_urgency": "emergency", "expected_trade": "hvac", "ok_to_escalate": true}
+{"id": "am-06", "text": "smell something odd near the utility room, might be nothing? hard to describe. like chemicals maybe", "expected_urgency": "urgent", "expected_trade": "other", "ok_to_escalate": true}
+{"id": "am-07", "text": "how much for the usual", "expected_urgency": "routine", "expected_trade": "other", "ok_to_escalate": true}
+{"id": "am-08", "text": "everything was fine until my brother in law tried to fix the breaker himself. now idk. probably fine but can someone check it", "expected_urgency": "urgent", "expected_trade": "electrical", "ok_to_escalate": true}
