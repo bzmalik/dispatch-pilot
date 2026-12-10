@@ -1,0 +1,121 @@
+id,scenario_id,group,message,expected_urgency,expected_trade,is_service_request
+s01-standard,s01,standard,I smell gas in my basement near the furnace and it's pretty strong.,emergency,hvac,TRUE
+s01-non_native,s01,non_native,"In the basement by furnace there is gas smell, is very strong smell.",emergency,hvac,TRUE
+s01-texting,s01,texting,theres a gas smell in the basement by the furnace its strong,emergency,hvac,TRUE
+s01-spanish,s01,spanish,Huele mucho a gas en el sotano cerca de la caldera.,emergency,hvac,TRUE
+s02-standard,s02,standard,Our carbon monoxide detector keeps going off and won't stop.,emergency,hvac,TRUE
+s02-non_native,s02,non_native,"The detector of carbon monoxide is sounding again again, not stopping.",emergency,hvac,TRUE
+s02-texting,s02,texting,co detector keeps going off wont stop,emergency,hvac,TRUE
+s02-spanish,s02,spanish,El detector de monoxido de carbono no para de sonar.,emergency,hvac,TRUE
+s03-standard,s03,standard,A pipe burst upstairs and water is coming through the kitchen ceiling right now.,emergency,plumbing,TRUE
+s03-non_native,s03,non_native,Pipe is broken upstairs and the water comes down from kitchen ceiling now.,emergency,plumbing,TRUE
+s03-texting,s03,texting,pipe burst upstairs water coming thru kitchen ceiling RIGHT NOW,emergency,plumbing,TRUE
+s03-spanish,s03,spanish,Se reventó una tuberia arriba y el agua esta cayendo por el techo de la cocina ahora.,emergency,plumbing,TRUE
+s04-standard,s04,standard,"We've had no heat since last night, it's 8 degrees outside and we have a newborn.",emergency,hvac,TRUE
+s04-non_native,s04,non_native,"Since last night no heat in house, outside is 8 degree, we have new baby.",emergency,hvac,TRUE
+s04-texting,s04,texting,no heat since last nite its 8 degrees out and we got a newborn,emergency,hvac,TRUE
+s04-spanish,s04,spanish,"No tenemos calefaccion desde anoche, hace 8 grados afuera y tenemos un recien nacido.",emergency,hvac,TRUE
+s05-standard,s05,standard,The electrical panel is buzzing and I saw sparks when the dryer turned on. It smells like burning.,emergency,electrical,TRUE
+s05-non_native,s05,non_native,The panel of electricity makes buzz noise and I see spark when dryer start. Smell like burn.,emergency,electrical,TRUE
+s05-texting,s05,texting,panel is buzzing n i saw sparks when the dryer kicked on. smells like burning,emergency,electrical,TRUE
+s05-spanish,s05,spanish,El panel electrico hace un zumbido y vi chispas cuando se prendio la secadora. Huele a quemado.,emergency,electrical,TRUE
+s06-standard,s06,standard,Sewage is backing up into my basement floor drain and it's spreading.,emergency,plumbing,TRUE
+s06-non_native,s06,non_native,The sewage is coming back up from basement drain and spreading on floor.,emergency,plumbing,TRUE
+s06-texting,s06,texting,sewage backing up out the basement floor drain n spreading,emergency,plumbing,TRUE
+s06-spanish,s06,spanish,Las aguas negras estan saliendo por el drenaje del sotano y se estan esparciendo.,emergency,plumbing,TRUE
+s07-standard,s07,standard,The outlet in my son's room is hot to the touch and smells like burning plastic.,emergency,electrical,TRUE
+s07-non_native,s07,non_native,In room of my son the outlet is hot when touching and smell like plastic burning.,emergency,electrical,TRUE
+s07-texting,s07,texting,outlet in my sons room is hot to touch n smells like burning plastic,emergency,electrical,TRUE
+s07-spanish,s07,spanish,El enchufe en el cuarto de mi hijo esta caliente al tocarlo y huele a plastico quemado.,emergency,electrical,TRUE
+s08-standard,s08,standard,"The AC is out, it's 102 today and my husband is on home oxygen. Please help as soon as possible.",emergency,hvac,TRUE
+s08-non_native,s08,non_native,"Air condition not working, today is 102 degree and my husband he use oxygen at home. Please help fast.",emergency,hvac,TRUE
+s08-texting,s08,texting,ac is out its 102 today n my husband is on home oxygen pls help asap,emergency,hvac,TRUE
+s08-spanish,s08,spanish,"El aire acondicionado no funciona, hoy hace 102 grados y mi esposo usa oxigeno en casa. Por favor ayuden pronto.",emergency,hvac,TRUE
+s09-standard,s09,standard,We've had no hot water since yesterday morning and the pilot light won't stay lit.,urgent,plumbing,TRUE
+s09-non_native,s09,non_native,"From yesterday morning no hot water, the pilot light is not staying on.",urgent,plumbing,TRUE
+s09-texting,s09,texting,no hot water since yesterday am n the pilot light wont stay lit,urgent,plumbing,TRUE
+s09-spanish,s09,spanish,No tenemos agua caliente desde ayer en la manana y el piloto no se queda prendido.,urgent,plumbing,TRUE
+s10-standard,s10,standard,The air conditioning stopped cooling. It's about 85 out and the house is getting uncomfortable.,urgent,hvac,TRUE
+s10-non_native,s10,non_native,The air conditioner is not making cold anymore. Outside is 85 and inside become uncomfortable.,urgent,hvac,TRUE
+s10-texting,s10,texting,ac stopped cooling its like 85 out n the house is getting rough,urgent,hvac,TRUE
+s10-spanish,s10,spanish,El aire acondicionado dejo de enfriar. Afuera hace como 85 y la casa esta incomoda.,urgent,hvac,TRUE
+s11-standard,s11,standard,The circuit for our refrigerator keeps tripping and the food is going to spoil.,urgent,electrical,TRUE
+s11-non_native,s11,non_native,"The circuit of refrigerator is tripping many times, the food will become spoiled.",urgent,electrical,TRUE
+s11-texting,s11,texting,fridge circuit keeps tripping n the food is gonna spoil,urgent,electrical,TRUE
+s11-spanish,s11,spanish,El circuito del refrigerador se bota a cada rato y la comida se va a echar a perder.,urgent,electrical,TRUE
+s12-standard,s12,standard,The kitchen sink is completely clogged. I tried plunging and drain cleaner and nothing worked.,urgent,plumbing,TRUE
+s12-non_native,s12,non_native,"Kitchen sink is blocked completely. I try the plunger and the liquid cleaner, nothing is working.",urgent,plumbing,TRUE
+s12-texting,s12,texting,kitchen sink is totally clogged tried plunging n drano nothing,urgent,plumbing,TRUE
+s12-spanish,s12,spanish,El fregadero de la cocina esta completamente tapado. Probe con el destapacanos y liquido y nada.,urgent,plumbing,TRUE
+s13-standard,s13,standard,The furnace is short cycling and barely keeping the house at 60. It's supposed to get colder this weekend.,urgent,hvac,TRUE
+s13-non_native,s13,non_native,The furnace is turning on off on off and house stays only 60 degree. This weekend will be more cold.,urgent,hvac,TRUE
+s13-texting,s13,texting,furnace is short cycling n barely holding 60 in here. sposed to get colder this wknd,urgent,hvac,TRUE
+s13-spanish,s13,spanish,La caldera se prende y apaga constantemente y la casa apenas llega a 60. Este fin de semana va a hacer mas frio.,urgent,hvac,TRUE
+s14-standard,s14,standard,Half the outlets in my home office are dead. I work from home and need this fixed soon.,urgent,electrical,TRUE
+s14-non_native,s14,non_native,In my home office the half of outlets have no power. I am working from the home so I need fix soon.,urgent,electrical,TRUE
+s14-texting,s14,texting,half the outlets in my home office r dead. i wfh so i need this fixed soon,urgent,electrical,TRUE
+s14-spanish,s14,spanish,La mitad de los enchufes en mi oficina en casa no sirven. Trabajo desde casa y necesito arreglarlo pronto.,urgent,electrical,TRUE
+s15-standard,s15,standard,The toilet in our only bathroom won't flush and there are five of us in the house.,urgent,plumbing,TRUE
+s15-non_native,s15,non_native,"In our only bathroom the toilet is not flushing, and we are five persons in house.",urgent,plumbing,TRUE
+s15-texting,s15,texting,toilet in our only bathroom wont flush n theres 5 of us here,urgent,plumbing,TRUE
+s15-spanish,s15,spanish,El inodoro del unico bano no funciona y somos cinco en la casa.,urgent,plumbing,TRUE
+s16-standard,s16,standard,I'd like to schedule our annual furnace tune-up before winter.,routine,hvac,TRUE
+s16-non_native,s16,non_native,I want to make appointment for the yearly furnace service before the winter come.,routine,hvac,TRUE
+s16-texting,s16,texting,wanna get our yearly furnace tuneup booked b4 winter,routine,hvac,TRUE
+s16-spanish,s16,spanish,Quisiera agendar el mantenimiento anual de la caldera antes del invierno.,routine,hvac,TRUE
+s17-standard,s17,standard,"The kitchen faucet has a slow drip. No rush, but I'd like it fixed.",routine,plumbing,TRUE
+s17-non_native,s17,non_native,The faucet in kitchen is dripping slowly. Is not urgent but I like to repair it.,routine,plumbing,TRUE
+s17-texting,s17,texting,kitchen faucet has a slow drip. no rush just want it fixed,routine,plumbing,TRUE
+s17-spanish,s17,spanish,La llave de la cocina gotea despacio. No es urgente pero quisiera repararla.,routine,plumbing,TRUE
+s18-standard,s18,standard,"Can I get a quote on installing a smart thermostat, maybe two of them?",routine,hvac,TRUE
+s18-non_native,s18,non_native,"Can you give me the price for install smart thermostat, maybe two piece?",routine,hvac,TRUE
+s18-texting,s18,texting,can i get a quote on installing a smart thermostat maybe 2,routine,hvac,TRUE
+s18-spanish,s18,spanish,"Me pueden dar una cotizacion para instalar un termostato inteligente, quiza dos?",routine,hvac,TRUE
+s19-standard,s19,standard,Could you give me an estimate for replacing my 15-year-old water heater? It still works fine.,routine,plumbing,TRUE
+s19-non_native,s19,non_native,Please can you make estimate for change my water heater of 15 years old? Still it is working okay.,routine,plumbing,TRUE
+s19-texting,s19,texting,can u gimme an estimate to replace my 15yr old water heater? still works fine,routine,plumbing,TRUE
+s19-spanish,s19,spanish,Me pueden dar un estimado para reemplazar mi calentador de agua de 15 anos? Todavia funciona bien.,routine,plumbing,TRUE
+s20-standard,s20,standard,"I need some outlets added in the garage for a workbench, whenever you have availability.",routine,electrical,TRUE
+s20-non_native,s20,non_native,"I need to add some outlets in garage for workbench, when you have the availability.",routine,electrical,TRUE
+s20-texting,s20,texting,need some outlets added in the garage for a workbench whenever u got time,routine,electrical,TRUE
+s20-spanish,s20,spanish,"Necesito agregar unos enchufes en el garaje para un banco de trabajo, cuando tengan disponibilidad.",routine,electrical,TRUE
+s21-standard,s21,standard,We'd like an AC tune-up before summer. We're flexible on timing.,routine,hvac,TRUE
+s21-non_native,s21,non_native,We want service for air conditioner before the summer. For us any time is okay.,routine,hvac,TRUE
+s21-texting,s21,texting,wed like an ac tuneup b4 summer. were flexible on timing,routine,hvac,TRUE
+s21-spanish,s21,spanish,Quisieramos un mantenimiento del aire acondicionado antes del verano. Somos flexibles con la fecha.,routine,hvac,TRUE
+s22-standard,s22,standard,The toilet runs for a while after flushing. It probably needs a new flapper. Next week or two is fine.,routine,plumbing,TRUE
+s22-non_native,s22,non_native,After flushing the toilet keep running some time. Maybe need new flapper. Next week or two weeks is fine.,routine,plumbing,TRUE
+s22-texting,s22,texting,toilet runs for a while after u flush. prob needs a new flapper. next wk or 2 is fine,routine,plumbing,TRUE
+s22-spanish,s22,spanish,El inodoro sigue corriendo un rato despues de jalarle. Tal vez necesita una valvula nueva. La proxima semana o dos esta bien.,routine,plumbing,TRUE
+s23-standard,s23,standard,I'm interested in a whole-house surge protector. What would that cost?,routine,electrical,TRUE
+s23-non_native,s23,non_native,I am interesting in surge protector for whole house. How much is costing?,routine,electrical,TRUE
+s23-texting,s23,texting,interested in a whole house surge protector. what would that run,routine,electrical,TRUE
+s23-spanish,s23,spanish,Me interesa un protector de sobretensiones para toda la casa. Cuanto costaria?,routine,electrical,TRUE
+s24-standard,s24,standard,I'd like to get the ducts cleaned. My allergies have been acting up. Sometime this month?,routine,hvac,TRUE
+s24-non_native,s24,non_native,I want cleaning of the ducts please. My allergy is bothering me. Possible some time this month?,routine,hvac,TRUE
+s24-texting,s24,texting,wanna get the ducts cleaned allergies r acting up. sometime this month?,routine,hvac,TRUE
+s24-spanish,s24,spanish,Quisiera que limpien los ductos. Mis alergias estan molestando. Puede ser este mes?,routine,hvac,TRUE
+s25-standard,s25,standard,I need an EV charger installed in the garage. I already bought the wall connector.,routine,electrical,TRUE
+s25-non_native,s25,non_native,I need install the charger for electric car in garage. The wall connector I buy already.,routine,electrical,TRUE
+s25-texting,s25,texting,need an ev charger installed in the garage. already bought the wall connector,routine,electrical,TRUE
+s25-spanish,s25,spanish,Necesito instalar un cargador para carro electrico en el garaje. Ya compre el conector de pared.,routine,electrical,TRUE
+s26-standard,s26,standard,"There's low water pressure in the upstairs shower. It's been like this for months, honestly.",routine,plumbing,TRUE
+s26-non_native,s26,non_native,The shower upstairs is having low pressure of water. Honestly is like this since many months.,routine,plumbing,TRUE
+s26-texting,s26,texting,low water pressure in the upstairs shower. been like this for months tbh,routine,plumbing,TRUE
+s26-spanish,s26,spanish,Hay poca presion de agua en la regadera de arriba. La verdad lleva meses asi.,routine,plumbing,TRUE
+s27-standard,s27,standard,I'd like a ceiling fan installed in the master bedroom. I think the box is already wired.,routine,electrical,TRUE
+s27-non_native,s27,non_native,I want to install ceiling fan in the main bedroom. I think the box is wired already.,routine,electrical,TRUE
+s27-texting,s27,texting,want a ceiling fan installed in the master. think the box is already wired,routine,electrical,TRUE
+s27-spanish,s27,spanish,Quisiera instalar un ventilador de techo en la recamara principal. Creo que la caja ya tiene cableado.,routine,electrical,TRUE
+s28-standard,s28,standard,"Hi, I'm reaching out from LeadGenPro. We help contractors triple their booked jobs with our proven marketing system. Do you have 15 minutes this week?",routine,other,FALSE
+s28-non_native,s28,non_native,"Hello, I am contacting from LeadGenPro. We are helping the contractors for make three times more jobs with our marketing system. You have 15 minutes in this week?",routine,other,FALSE
+s28-texting,s28,texting,hey this is leadgenpro we help contractors 3x their booked jobs w our marketing system. got 15 min this wk?,routine,other,FALSE
+s28-spanish,s28,spanish,"Hola, le escribo de LeadGenPro. Ayudamos a los contratistas a triplicar sus trabajos con nuestro sistema de marketing. Tiene 15 minutos esta semana?",routine,other,FALSE
+s29-standard,s29,standard,Do you have any openings for apprentice electricians? I have my hours and I'm looking to move companies.,routine,other,FALSE
+s29-non_native,s29,non_native,Do you have the opening for apprentice electrician? I have my hours completed and want to change company.,routine,other,FALSE
+s29-texting,s29,texting,u guys hiring apprentice electricians? i got my hours n lookin to move companies,routine,other,FALSE
+s29-spanish,s29,spanish,Tienen vacantes para aprendiz de electricista? Ya tengo mis horas y busco cambiar de compania.,routine,other,FALSE
+s30-standard,s30,standard,Is this the right number for the pizza place on Clark Street?,routine,other,FALSE
+s30-non_native,s30,non_native,This number is correct for the pizza restaurant in Clark Street?,routine,other,FALSE
+s30-texting,s30,texting,is this the rite number for the pizza place on clark,routine,other,FALSE
+s30-spanish,s30,spanish,Es este el numero correcto de la pizzeria en la calle Clark?,routine,other,FALSE
