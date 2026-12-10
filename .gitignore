@@ -11,3 +11,6 @@ venv/
 eval_results.json
 bias-results-*.json
 .DS_Store
+*.db-journal
+*.db-wal
+*.db-shm
