@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<!--
+DESIGN DECISIONS — dispatch board
+
+Audience & job: an office manager glancing between phone calls. One job:
+triage-at-a-glance, then approve/override with the agents' reasoning visible.
+
+Color is information, not decoration: safety orange (--emergency) appears
+NOWHERE except true emergencies, so peripheral vision alone answers "is
+anything on fire?". Amber = needs a human, green = booked, grey = settled.
+The left rail on each ticket carries the same code, readable before any text.
+
+Type: Barlow Condensed for signage-style headers (trades vernacular), IBM
+Plex Mono for IDs/times/scores (data reads as data), Barlow for body.
+
+Signature element: the "Decision record" — every agent/manager action as a
+stamped carbon-copy timeline with actor + reasoning. That's spec P0-5's
+"no black boxes" made literal in the UI.
+
+Single self-contained file, vanilla JS, 5s polling: `docker compose up` gives
+a working console with no build step, no framework, no websocket infra. A
+React SPA is a P1 upgrade the moment real-time collaboration matters; polling
+a queue this size is indistinguishable from live for one manager.
+
+Accessibility floor: tickets are real <button>s (keyboard focusable), focus
+rings visible, emergency pulse respects prefers-reduced-motion, all user
+content escaped before render (esc()).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DispatchPilot — Dispatch Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EFF2F0; --surface:#FFFFFF; --ink:#17211B; --muted:#5C6B63; --line:#D8DEDA;
+  --emergency:#E8551F; --warn:#B87C10; --action:#2E5E8C; --ok:#1E6E52; --wait:#7A8780;
+  --rail-w:6px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+
+/* top bar */
+.bar{display:flex;align-items:baseline;gap:20px;padding:14px 22px;background:var(--ink);color:#F2F5F3}
+.bar h1{font:600 26px/1 "Barlow Condensed";letter-spacing:.04em;text-transform:uppercase}
+.bar .sub{font:500 13px "IBM Plex Mono";color:#9FB0A7}
+.counts{margin-left:auto;display:flex;gap:14px;font:500 13px "IBM Plex Mono"}
+.counts span b{font-weight:500}
+.counts .c-em b{color:#FF8A5C}.counts .c-esc b{color:#E9BB6A}.counts .c-conf b{color:#7CC7A6}
+.bar button{background:transparent;border:1px solid #4A5A52;color:#C9D4CE;border-radius:4px;padding:5px 12px;font:500 12px "IBM Plex Mono"}
+.bar button:hover{border-color:#8FA098}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:minmax(340px,420px) 1fr;gap:18px;padding:18px 22px;height:calc(100vh - 55px)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;height:auto}}
+.pane{overflow-y:auto;min-height:0}
+
+/* queue tickets */
+.eyebrow{font:600 13px "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:2px 0 10px}
+.ticket{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  padding:12px 14px 12px calc(14px + var(--rail-w));margin-bottom:10px;width:100%;text-align:left;display:block}
+.ticket:hover{border-color:#B7C2BC}
+.ticket.sel{border-color:var(--ink)}
+.ticket::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--rail-w);
+  border-radius:6px 0 0 6px;background:var(--rail,var(--wait))}
+.ticket .row1{display:flex;gap:10px;align-items:baseline}
+.ticket .tid{font:500 12px "IBM Plex Mono";color:var(--muted)}
+.ticket .who{font-weight:600}
+.ticket .when{margin-left:auto;font:400 12px "IBM Plex Mono";color:var(--muted)}
+.ticket .txt{color:#31403A;margin:5px 0 7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:600 12px "Barlow Condensed";letter-spacing:.1em;text-transform:uppercase;
+  padding:2px 8px;border-radius:3px;border:1px solid var(--line);color:var(--muted);background:#F6F8F7}
+.tag.st-confirmed{color:var(--ok);border-color:var(--ok)}
+.tag.st-escalated{color:var(--warn);border-color:var(--warn)}
+.tag.st-cancelled,.tag.st-completed{color:var(--wait)}
+.tag.u-emergency{color:#fff;background:var(--emergency);border-color:var(--emergency)}
+.tag.u-urgent{color:var(--warn);border-color:var(--warn)}
+.t-emergency{--rail:var(--emergency)}
+.t-urgent{--rail:var(--warn)}
+.t-confirmed{--rail:var(--ok)}
+.t-cancelled,.t-completed{--rail:var(--line)}
+@media (prefers-reduced-motion:no-preference){
+  .t-emergency.live::before{animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+}
+
+/* detail: the job ticket */
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px 22px}
+.detail h2{font:600 30px/1.05 "Barlow Condensed";text-transform:uppercase;letter-spacing:.02em}
+.detail .meta{font:400 13px "IBM Plex Mono";color:var(--muted);margin:4px 0 14px}
+.block{border-top:1px dashed var(--line);padding:14px 0}
+.block h3{font:600 14px "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.reqtext{background:#F6F8F7;border:1px solid var(--line);border-radius:4px;padding:10px 12px;white-space:pre-wrap}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:3px 12px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{font-family:"IBM Plex Mono";font-size:13px}
+
+.prop{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #F0F3F1}
+.prop .rk{font:600 18px "Barlow Condensed";width:22px;color:var(--muted)}
+.prop .pt{flex:1}
+.prop .pt b{font-weight:600}
+.prop .pt small{display:block;font:400 12px "IBM Plex Mono";color:var(--muted)}
+.score{width:120px}
+.score .lbl{font:400 11px "IBM Plex Mono";color:var(--muted)}
+.scorebar{height:5px;background:#E7ECE9;border-radius:3px;overflow:hidden}
+.scorebar i{display:block;height:100%;background:var(--action)}
+.prop button{border:1px solid var(--action);color:var(--action);background:#fff;border-radius:4px;padding:5px 12px;font-weight:600}
+.prop button:hover{background:var(--action);color:#fff}
+.prop .accepted{font:600 13px "Barlow Condensed";letter-spacing:.1em;color:var(--ok);text-transform:uppercase}
+
+.msg{display:flex;margin:6px 0}
+.msg .bubble{max-width:75%;padding:7px 11px;border-radius:6px;border:1px solid var(--line);background:#F6F8F7;font-size:14px}
+.msg.outbound{justify-content:flex-end}
+.msg.outbound .bubble{background:#EAF0F5;border-color:#C9D8E4}
+.msg small{display:block;font:400 11px "IBM Plex Mono";color:var(--muted);margin-top:3px}
+
+/* audit — carbon-copy timeline */
+.audit{list-style:none;position:relative;padding-left:18px}
+.audit::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.audit li{position:relative;padding:6px 0 6px 10px}
+.audit li::before{content:"";position:absolute;left:-17px;top:13px;width:9px;height:9px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--wait)}
+.audit li.a-emergency::before{border-color:var(--emergency)}
+.audit li.a-manager::before{border-color:var(--action)}
+.audit .ev{font:500 13px "IBM Plex Mono"}
+.audit .actor{display:inline-block;font:600 11px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:3px;padding:1px 6px;margin-left:6px;color:var(--muted)}
+.audit .actor.manager{color:var(--action);border-color:var(--action)}
+.audit .reason{color:var(--muted);font-size:13px;margin-top:2px}
+.audit .at{font:400 11px "IBM Plex Mono";color:#93A19A}
+
+.actions{display:flex;gap:10px;margin-top:6px}
+.actions .cancel{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:4px;padding:7px 14px}
+.actions .cancel:hover{border-color:var(--warn);color:var(--warn)}
+.empty{color:var(--muted);padding:40px;text-align:center}
+dialog{border:1px solid var(--line);border-radius:8px;padding:18px;width:min(560px,92vw)}
+dialog textarea{width:100%;height:280px;font:13px "IBM Plex Mono";border:1px solid var(--line);border-radius:4px;padding:10px}
+dialog .actions{justify-content:flex-end}
+dialog button.save{background:var(--action);color:#fff;border:0;border-radius:4px;padding:7px 16px;font-weight:600}
+.err{color:var(--emergency);font:500 13px "IBM Plex Mono";margin-top:6px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1 id="shopName">Dispatch Board</h1>
+  <span class="sub" id="clock"></span>
+  <div class="counts">
+    <span class="c-em"><b id="cEm">0</b> emergency</span>
+    <span class="c-esc"><b id="cEsc">0</b> needs you</span>
+    <span class="c-conf"><b id="cConf">0</b> booked</span>
+  </div>
+  <button id="cfgBtn">Business settings</button>
+</header>
+
+<div class="wrap">
+  <section class="pane">
+    <p class="eyebrow">Request queue</p>
+    <div id="queue"><p class="empty">Loading…</p></div>
+  </section>
+  <section class="pane">
+    <div id="detail" class="detail"><p class="empty">Select a request to see its job ticket — every agent decision is on the record.</p></div>
+  </section>
+</div>
+
+<dialog id="cfgDlg">
+  <p class="eyebrow">Business settings (JSON)</p>
+  <textarea id="cfgText" spellcheck="false"></textarea>
+  <p class="err" id="cfgErr"></p>
+  <div class="actions">
+    <button class="cancel" onclick="cfgDlg.close()">Close</button>
+    <button class="save" id="cfgSave">Save settings</button>
+  </div>
+</dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+let bizId = null, selected = null, queueCache = [];
+
+const fmtTime = iso => new Date(iso).toLocaleString("en-US",
+  {weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+const esc = s => (s ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function api(path, opts){ const r = await fetch(path, opts); return r.json(); }
+
+async function init(){
+  const biz = await api("/businesses");
+  if (!biz.length){ $("#queue").innerHTML = '<p class="empty">No business configured — run the seed script.</p>'; return; }
+  bizId = biz[0].id; $("#shopName").textContent = biz[0].name;
+  tick(); await refresh(); setInterval(refresh, 5000); setInterval(tick, 1000);
+}
+function tick(){ $("#clock").textContent = new Date().toLocaleTimeString("en-US"); }
+
+function railClass(r){
+  const u = r.triage?.urgency;
+  if (["cancelled","completed"].includes(r.status)) return "t-"+r.status;
+  if (u === "emergency") return "t-emergency" + (r.status === "escalated" ? " live" : "");
+  if (r.status === "confirmed") return "t-confirmed";
+  if (u === "urgent") return "t-urgent";
+  return "";
+}
+
+async function refresh(){
+  queueCache = await api(`/dashboard/queue?business_id=${bizId}`);
+  $("#cEm").textContent  = queueCache.filter(r => r.triage?.urgency==="emergency" && r.status==="escalated").length;
+  $("#cEsc").textContent = queueCache.filter(r => r.status==="escalated").length;
+  $("#cConf").textContent= queueCache.filter(r => r.status==="confirmed").length;
+  $("#queue").innerHTML = queueCache.length ? queueCache.map(r => `
+    <button class="ticket ${railClass(r)} ${r.id===selected?"sel":""}" onclick="openDetail('${r.id}')">
+      <div class="row1"><span class="tid">#${r.id.slice(0,8)}</span>
+        <span class="who">${esc(r.customer?.name || r.customer?.phone || "Unknown")}</span>
+        <span class="when">${fmtTime(r.created_at)}</span></div>
+      <p class="txt">${esc(r.raw_text)}</p>
+      <div class="tags">
+        ${r.triage ? `<span class="tag u-${r.triage.urgency}">${r.triage.urgency}</span>
+                      <span class="tag">${r.triage.trade_type}</span>` : ""}
+        <span class="tag st-${r.status}">${r.status}</span>
+        <span class="tag">${r.channel}</span>
+      </div>
+    </button>`).join("")
+    : '<p class="empty">Queue is clear. New requests appear here the moment they arrive.</p>';
+  if (selected) renderDetail(await api(`/requests/${selected}/detail`));
+}
+
+async function openDetail(id){ selected = id; renderDetail(await api(`/requests/${id}/detail`)); refresh(); }
+
+function auditReason(p){
+  const bits = [];
+  if (p.escalation_reason) bits.push("reason: " + p.escalation_reason);
+  if (p.reasoning) bits.push(p.reasoning);
+  if (p.confidence !== undefined) bits.push(`confidence ${p.confidence}`);
+  if (p.detail) bits.push(p.detail);
+  return bits.join(" · ");
+}
+
+function renderDetail(d){
+  const canBook = ["proposed","offered","escalated"].includes(d.status);
+  $("#detail").innerHTML = `
+    <h2>Request #${d.id.slice(0,8)}</h2>
+    <p class="meta">${esc(d.customer?.name || "")} · ${esc(d.customer?.phone || "")} · via ${d.channel} · ${fmtTime(d.created_at)}</p>
+
+    <div class="block"><h3>Customer said</h3><p class="reqtext">${esc(d.raw_text)}</p></div>
+
+    ${d.triage ? `<div class="block"><h3>Triage read</h3>
+      <dl class="kv">
+        <dt>Urgency</dt><dd>${d.triage.urgency}</dd>
+        <dt>Trade</dt><dd>${d.triage.trade_type}</dd>
+        <dt>Confidence</dt><dd>${d.triage.confidence}</dd>
+        ${Object.entries(d.triage.extracted || {}).filter(([,v])=>v).map(([k,v]) =>
+          `<dt>${esc(k)}</dt><dd>${esc(String(v))}</dd>`).join("")}
+      </dl></div>` : ""}
+
+    ${d.proposals.length ? `<div class="block"><h3>Proposed slots — approve to book</h3>
+      ${d.proposals.map(p => `
+        <div class="prop">
+          <span class="rk">${p.rank}</span>
+          <span class="pt"><b>${fmtTime(p.start)}</b> — ${esc(p.technician)}
+            <small>soonness ${p.breakdown?.soonness ?? "–"} · proximity ${p.breakdown?.proximity ?? "–"} · load ${p.breakdown?.load ?? "–"}${p.breakdown?.distance_km != null ? " · " + p.breakdown.distance_km + " km" : ""}</small>
+          </span>
+          <span class="score"><span class="lbl">score ${p.score}</span>
+            <span class="scorebar"><i style="width:${Math.round(p.score*100)}%"></i></span></span>
+          ${p.status === "accepted" ? '<span class="accepted">Booked</span>'
+            : canBook ? `<button onclick="book('${d.id}',${p.rank})">Book slot ${p.rank}</button>` : ""}
+        </div>`).join("")}
+    </div>` : ""}
+
+    ${d.messages.length ? `<div class="block"><h3>Messages</h3>
+      ${d.messages.map(m => `<div class="msg ${m.direction}">
+        <div class="bubble">${esc(m.body)}<small>${m.direction} · ${fmtTime(m.sent_at)}</small></div>
+      </div>`).join("")}</div>` : ""}
+
+    <div class="block"><h3>Decision record</h3>
+      <ul class="audit">
+        ${d.audit.map(a => `<li class="${a.payload?.escalation_reason==="emergency"||a.event.startsWith("emergency")?"a-emergency":""} ${a.actor==="manager"?"a-manager":""}">
+          <span class="ev">${esc(a.event)}</span>
+          <span class="actor ${a.actor}">${esc(a.actor)}</span>
+          ${auditReason(a.payload||{}) ? `<p class="reason">${esc(auditReason(a.payload))}</p>` : ""}
+          <span class="at">${fmtTime(a.at)}</span>
+        </li>`).join("")}
+      </ul>
+    </div>
+
+    ${!["cancelled","completed","confirmed"].includes(d.status) ? `
+    <div class="actions">
+      <button class="cancel" onclick="cancelReq('${d.id}')">Cancel request</button>
+    </div>` : ""}`;
+}
+
+async function book(id, rank){
+  const r = await api(`/requests/${id}/manager/book`, {method:"POST",
+    headers:{"Content-Type":"application/json"}, body: JSON.stringify({rank})});
+  if (r.booked === false) alert("That slot was just taken — the request moved to your queue for a re-offer.");
+  refresh();
+}
+async function cancelReq(id){
+  if (!confirm("Cancel this request?")) return;
+  await api(`/requests/${id}/manager/cancel`, {method:"POST"});
+  refresh();
+}
+
+$("#cfgBtn").onclick = async () => {
+  const c = await api(`/businesses/${bizId}/config`);
+  $("#cfgText").value = JSON.stringify(c.config, null, 2);
+  $("#cfgErr").textContent = "";
+  cfgDlg.showModal();
+};
+$("#cfgSave").onclick = async () => {
+  let cfg;
+  try { cfg = JSON.parse($("#cfgText").value); }
+  catch { $("#cfgErr").textContent = "That isn't valid JSON — fix the highlighted syntax and save again."; return; }
+  await api(`/businesses/${bizId}/config`, {method:"PATCH",
+    headers:{"Content-Type":"application/json"}, body: JSON.stringify({config: cfg})});
+  cfgDlg.close();
+};
+
+init();
+</script>
+</body>
+</html>
