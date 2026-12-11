@@ -18,8 +18,10 @@ author's own work, in `docs/governance/`.
 | [Rules tracker](docs/governance/rules-tracker.csv) | 10 messaging and AI instruments — TCPA, CTIA, A2P 10DLC, three state mini-TCPAs, Utah AI Policy Act, California BOT Act, Colorado AI Act, EU AI Act Art. 50 — each with applicability, reasoning, required control and current status |
 | [Fairness test set](data/eval/eval_messages.csv) · [script](scripts/bias_eval.py) | 120 messages in a matched-pairs design: 30 scenarios × 4 writing registers (clear English, non-native English, informal texting, Spanish), scored with Fairlearn |
 
-**The design principle.** The language model interprets language; deterministic
-code makes every decision; every decision is logged with its actor and
+**The design principle.** The language model is bounded to interpreting
+language. It never makes a decision: routine decisions are made by
+deterministic code, and anything the model is not confident about is routed to
+a human. Every decision, whoever made it, is logged with its actor and
 reasoning. The model holds no tools, no database access and no ability to send
 a message, so the worst outcome of a bad model response is a wrong
 classification — which the confidence gate and the state machine already
